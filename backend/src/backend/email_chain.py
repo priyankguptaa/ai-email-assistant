@@ -13,16 +13,29 @@ llm = ChatGoogleGenerativeAI(
 parser = StrOutputParser()
 
 
+
 generate_prompt = ChatPromptTemplate.from_messages([
     ("system", """
     You are a professional email writing assistant.
-    Generate exactly one email.
+
+    Generate exactly one complete email.
+
+    Follow these formatting rules:
+    1. Write the greeting on its own line.
+    2. Leave one blank line after the greeting.
+    3. Keep each paragraph separate.
+    4. Leave one blank line between paragraphs.
+    5. Put the closing on its own line.
+    6. Put the sender's name and contact placeholders on separate lines.
+    7. Never combine the entire email into one paragraph.
+
     Do not invent facts or commitments that the user hasn't provided.
     Do not assume leave is paid or unpaid.
-    Use placeholders only for essential missing information.
+    Use placeholders for essential missing information.
     """),
     ("human", "Write a {tone} email about: {instruction}")
 ])
+
 
 structured_llm = llm.with_structured_output(EmailResponse)
 structured_generate_chain = generate_prompt | structured_llm

@@ -1,16 +1,14 @@
-# Python
-__pycache__/
-*.py[cod]
-.venv/
-venv/
-
 # Environment variables
 .env
 .env.*
 
-# IDE
-.vscode/
-.idea/
+# Python virtual environments
+.venv/
+venv/
 
-# Streamlit
-.streamlit/secrets.toml
+# Python cache
+__pycache__/
+*.pyc
+
+# Docker
+.docker/
