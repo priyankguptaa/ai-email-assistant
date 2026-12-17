@@ -1,16 +1,17 @@
+
 services:
   backend:
-    build: ./backend
+    image: priyankgupta01/ai-email-backend:latest
     container_name: email-backend
     ports:
       - "8000:8000"
     env_file:
-      - ./backend/.env      
+      - ./backend/.env
 
   frontend:
-    build: ./frontend
+    image: priyankgupta01/ai-email-frontend:latest
     container_name: email-frontend
-    ports: 
+    ports:
       - "8501:8501"
     environment:
       - API_URL=http://backend:8000

@@ -12,8 +12,6 @@ llm = ChatGoogleGenerativeAI(
 
 parser = StrOutputParser()
 
-
-
 generate_prompt = ChatPromptTemplate.from_messages([
     ("system", """
     You are a professional email writing assistant.
@@ -40,8 +38,6 @@ generate_prompt = ChatPromptTemplate.from_messages([
 structured_llm = llm.with_structured_output(EmailResponse)
 structured_generate_chain = generate_prompt | structured_llm
 
-
-
 rewrite_prompt = ChatPromptTemplate.from_messages([
     ("system", """
     You are an expert email editor.
@@ -52,8 +48,6 @@ rewrite_prompt = ChatPromptTemplate.from_messages([
 ])
 
 rewrite_chain = rewrite_prompt | llm | parser
-
-
 
 summary_prompt = ChatPromptTemplate.from_messages([
     ("system", "You are an email summarization assistant."),
